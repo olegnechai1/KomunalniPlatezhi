@@ -2,6 +2,7 @@
 using System.Text;
 using UtilityBills.Contracts;
 using UtilityBills.Meters;
+using UtilityBills.Summaries;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 Console.WriteLine("Комунальні платежі");
@@ -22,6 +23,8 @@ foreach (var item in billableMeters)
 }
 Console.Write(list.ToString());
 
+var summary = new MonthlySummary { TotalMeters = billableMeters.Count };
+
 foreach (var item in billableMeters)
 {
     if (item is not Meter meter)
@@ -34,7 +37,13 @@ foreach (var item in billableMeters)
     Console.Write("Введіть значення: ");
     var given = Console.ReadLine() ?? "";
 
-    Console.WriteLine(meter.CalculateBill(given)
+    var isMatch = meter.CalculateBill(given);
+    if (isMatch)
+    {
+        summary.MatchedCount++;
+    }
+
+    Console.WriteLine(isMatch
         ? "Значення збігається."
         : $"Не збігається. Очікуване значення: {meter.ExpectedValue}");
 
@@ -42,6 +51,10 @@ foreach (var item in billableMeters)
     if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out var consumption))
     {
         var charge = item.CalculateMonthlyCharge(consumption);
+        summary.TotalAmount += charge;
         Console.WriteLine($"Нараховано до сплати: {charge:F2} грн");
     }
 }
+
+Console.WriteLine();
+Console.WriteLine(summary.FormatReport());

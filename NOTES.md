@@ -1,4 +1,3 @@
-## ЛР 3
-- Винесено інтерфейс `IBillableMeter` у `Contracts/IBillableMeter.cs` із методами перевірки показань та розрахунку щомісячного нарахування.
-- Підключено інтерфейс до `Meter` та реалізовано поліморфний розрахунок (`override CalculateMonthlyCharge`) у `SingleZoneMeter`, `DualZoneMeter` і `StandingChargeMeter`.
-- Оновлено `Program.cs` для роботи зі списком `List<IBillableMeter>` та виведення нарахованої суми до сплати.
+## ЛР 4
+- Додано клас `MonthlySummary` у `Summaries/MonthlySummary.cs` для формування підсумкового звіту за місяць.
+- Оновлено `Program.cs` для підрахунку кількості збігів та загальної суми до сплати за всіма лічильниками.
