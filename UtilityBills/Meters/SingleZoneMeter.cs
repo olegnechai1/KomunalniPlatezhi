@@ -17,5 +17,7 @@ public class SingleZoneMeter : Meter
         Tariff = tariff;
     }
 
-    public decimal CalculateAmount(decimal reading) => reading * Tariff;
+    public override decimal CalculateMonthlyCharge(decimal consumption) => consumption * Tariff;
+
+    public decimal CalculateAmount(decimal reading) => CalculateMonthlyCharge(reading);
 }

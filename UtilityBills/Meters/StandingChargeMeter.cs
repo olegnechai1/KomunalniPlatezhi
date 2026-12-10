@@ -19,5 +19,8 @@ public class StandingChargeMeter : Meter
         StandingCharge = standingCharge;
     }
 
-    public decimal CalculateAmount(decimal reading) => reading * Tariff + StandingCharge;
+    public override decimal CalculateMonthlyCharge(decimal consumption) =>
+        consumption * Tariff + StandingCharge;
+
+    public decimal CalculateAmount(decimal reading) => CalculateMonthlyCharge(reading);
 }
